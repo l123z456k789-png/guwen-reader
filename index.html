@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素笺 · 古诗文品读</title>
+  <link rel="preload" href="./fonts/wenkai-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 首页视图 -->
+    <main id="view-home" class="view view-home" hidden>
+      <header class="home-header">
+        <span class="brand-mark" aria-hidden="true">素</span>
+        <span class="brand-title">素笺</span>
+      </header>
+
+      <!-- 随缘一笺 -->
+      <section id="featured-card" class="featured-card" role="button" tabindex="0" aria-label="随缘一笺，点击阅读全文">
+        <div class="featured-content">
+          <p id="featured-quote" class="featured-quote"></p>
+          <p id="featured-meta" class="featured-meta"></p>
+        </div>
+        <button id="btn-shuffle" type="button" class="btn-shuffle" aria-label="换一笺">换一笺</button>
+      </section>
+
+      <!-- 搜索与收藏筛选 -->
+      <section class="toolbar" aria-label="搜索与筛选">
+        <label class="search-wrap">
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="寻篇名、作者、朝代或句中字"
+            autocomplete="off"
+          >
+        </label>
+        <button id="btn-fav-filter" type="button" class="btn-filter" aria-pressed="false">
+          <span class="filter-dot" aria-hidden="true"></span>
+          <span>收藏</span>
+        </button>
+      </section>
+
+      <!-- 篇目列表 -->
+      <section class="works-section" aria-label="篇目列表">
+        <ul id="works-list" class="works-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>未觅得相应篇目</p>
+      </section>
+    </main>
+
+    <!-- 正文阅读视图 -->
+    <main id="view-reader" class="view view-reader" hidden>
+      <header class="reader-topbar">
+        <button id="btn-back" type="button" class="topbar-btn">
+          <span class="back-arrow" aria-hidden="true">←</span>
+          <span>返回</span>
+        </button>
+        <button id="btn-favorite" type="button" class="topbar-btn btn-fav-toggle" aria-pressed="false" aria-label="收藏此篇">
+          <span class="seal-btn">藏</span>
+        </button>
+      </header>
+
+      <article id="reader-article" class="reader-article">
+        <header class="article-header">
+          <h1 id="article-title" class="article-title"></h1>
+          <div class="article-meta">
+            <span id="article-author" class="article-author"></span>
+            <span class="article-seal" aria-hidden="true">文</span>
+          </div>
+        </header>
+        <div id="article-body" class="article-body"></div>
+      </article>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
